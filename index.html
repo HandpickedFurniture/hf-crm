@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HF CRM</title>
+  <meta name="description" content="Handpicked Furniture customer chats">
+  <meta name="theme-color" content="#1F3864">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <section id="login" class="screen" hidden>
+    <form id="loginForm" class="login-card">
+      <img src="icon.svg" alt="" width="56" height="56">
+      <h1>HF CRM</h1>
+      <p class="muted">Handpicked Furniture customer chats. Same email and password as HF OMS.</p>
+      <label>Email <input id="loginEmail" type="email" autocomplete="username" required></label>
+      <label>Password <input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <button class="btn link" type="button" id="forgotBtn">Forgot password?</button>
+      <p id="loginMsg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="setpw" class="screen" hidden>
+    <form id="setpwForm" class="login-card">
+      <img src="icon.svg" alt="" width="56" height="56">
+      <h1>Choose your password</h1>
+      <p class="muted" id="setpwWho"></p>
+      <label>New password <input id="pw1" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Repeat it <input id="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="btn primary" type="submit">Save and open HF CRM</button>
+      <p id="setpwMsg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="app" class="screen" hidden>
+    <header class="topbar">
+      <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><span>HF CRM</span><span id="demoTag" class="tag" hidden>DEMO</span></div>
+      <nav id="views" class="views" aria-label="Screens">
+        <button class="on" data-view="chats">Chats</button>
+        <button data-view="board">Board</button>
+        <button data-view="calendar">Calendar</button>
+        <button data-view="practice">Practice</button>
+        <button data-view="rules">AI rules</button>
+      </nav>
+      <div class="tools">
+        <button id="refreshBtn" class="btn small">Refresh</button>
+        <button id="userBtn" class="btn small"></button>
+      </div>
+    </header>
+    <div id="banner" class="banner" hidden></div>
+    <div id="panes" class="panes">
+      <aside class="list-pane">
+        <input id="search" type="search" placeholder="Search name, number or message" aria-label="Search chats">
+        <div id="filters" class="chips" role="group" aria-label="Filter chats"></div>
+        <ul id="chatList" class="chat-list"></ul>
+      </aside>
+      <main id="thread" class="thread-pane"></main>
+      <aside id="details" class="details-pane"></aside>
+    </div>
+    <main id="board" class="board-page" hidden></main>
+    <main id="calendar" class="board-page" hidden></main>
+    <main id="practice" class="page" hidden></main>
+    <main id="rules" class="page" hidden></main>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js?v=5"></script>
+</body>
+</html>
