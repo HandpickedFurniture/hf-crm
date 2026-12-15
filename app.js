@@ -4,6 +4,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 import { createBoard, STAGES } from "./board.js?v=5";
 import { createCalendar } from "./calendar.js?v=5";
+import { createPlan } from "./plan.js?v=8";
 
 const SUPABASE_URL = "https://jrevqijbzzwdcwxcnwfa.supabase.co";
 const SUPABASE_KEY = "sb_publishable_I4J8srUWlXVnkI-9qGpPQg_XblXWZ8r"; // publishable key: safe in the browser
@@ -24,6 +25,7 @@ async function call(fn, args) { const { data, error } = await sb.rpc(fn, args); 
 const api = DEMO ? demoApi() : {
   inbox: () => call("fn_crm_inbox"),
   board: () => call("fn_crm_board"),
+  plan: () => call("fn_crm_comm_plan"),
   move: (id, stage, order) => call("fn_crm_move", { p_chat: id, p_stage: stage, p_order: order }),
   calendar: (from, to) => call("fn_crm_calendar", { p_from: from, p_to: to }),
   activity: (action, p) => call("fn_crm_activity", { p_action: action, p }),
@@ -410,14 +412,19 @@ const board = createBoard({ api, esc, errMsg, toast, root: $("#board"),
 const calendar = createCalendar({ api, esc, errMsg, toast, root: $("#calendar"),
   openChat: (id) => { showView("chats"); state.showDetails = false; $("#panes").classList.remove("details"); openChat(id).catch((x) => toast(errMsg(x))); } });
 
+const plan = createPlan({ api, esc, errMsg, toast, root: $("#plan"),
+  openChat: (id) => { showView("chats"); state.showDetails = false; $("#panes").classList.remove("details"); openChat(id).catch((x) => toast(errMsg(x))); } });
+
 function showView(view) {
   state.view = view;
+  $("#plan").hidden = view !== "plan";
   $("#panes").hidden = view !== "chats"; $("#practice").hidden = view !== "practice"; $("#rules").hidden = view !== "rules"; $("#board").hidden = view !== "board"; $("#calendar").hidden = view !== "calendar";
   $("#views").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
   if (view === "practice") { renderPractice(); $("#ptext").focus(); }
   else if (view === "rules") { renderRules(); loadRules(); }
   else if (view === "board") board.load();
   else if (view === "calendar") calendar.load();
+  else if (view === "plan") plan.load();
   else load(true);
 }
 
@@ -430,6 +437,7 @@ async function load(quiet) {
     if (state.open && state.view === "chats") await openChat(state.open);
     if (state.view === "board" && board.stale()) await board.load(true);
     if (state.view === "calendar" && calendar.stale()) await calendar.load(true);
+    if (state.view === "plan" && plan.stale()) await plan.load(true);
     return true;
   } catch (e) { if (!quiet) toast("Could not load chats: " + errMsg(e), 4500); return false; }
 }
@@ -593,6 +601,7 @@ $("#refreshBtn").onclick = async () => {
   if (state.view === "rules") await loadRules();
   if (state.view === "board") await board.load();
   if (state.view === "calendar") await calendar.load();
+  if (state.view === "plan") await plan.load();
   if (await load()) toast("Updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
   b.disabled = false; b.textContent = "Refresh";
 };
@@ -680,6 +689,16 @@ function demoApi() {
         return { ok: true, clash: clash ? (clash.title || clash.name) : undefined, told: !!tell };
       }
       return { ok: true };
+    },
+    async plan() {
+      const R = (chat_id, name, scenario, why, next_action, held_by) => ({ chat_id, name, scenario, why, next_action, held_by: held_by || null });
+      return [R("971501110010@s.whatsapp.net", "Demo Natalia", "team_has_chat", "your team has this chat", "Nothing automatic until the chat is handed back"),
+        R("971501110011@s.whatsapp.net", "Demo Marwa", "customer_wrote", "the customer is waiting for a reply", "Eva replies"),
+        R("971501110012@s.whatsapp.net", "Demo Olya", "delivered", "delivered, review request not sent yet", "One review request"),
+        R("971501110013@s.whatsapp.net", "Demo Dina", "outreach", "outreach greeting due tomorrow", "Outreach greeting, then the second message", "wait:outside sending hours"),
+        R("971501110014@s.whatsapp.net", "Demo Sam", "outreach", "outreach greeting due today", "Outreach greeting, then the second message"),
+        R("971501110015@s.whatsapp.net", "Demo Leila", "went_quiet", "follow-up 2", "Follow-up after 1 day, then 3, then 3", "wait:daily limit of new conversations reached"),
+        R("971501110016@s.whatsapp.net", "Demo Joy", "none", "nothing planned", "Nothing planned")];
     },
     async board() {
       return data.map((x) => { const m = x.messages.at(-1), c = x.chat, o = x.orders[0];
