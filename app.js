@@ -653,8 +653,8 @@ function demoApi() {
   const moved = {};
   const day = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Dubai" });
   const acts = [
-    { id: 1, kind: "carpet_trial", status: "confirmed", date: day(1), time: "17:00", duration: 60, blocks: true, name: "Demo Lina", phone: "971501110101", address: "Marina Gate 1", emirate: "Dubai", zone: "Dubai West", items: "2 wool rugs 200x300", by: "Eva" },
-    { id: 2, kind: "wrapping", status: "held", date: day(2), time: "14:00", duration: 120, blocks: true, name: "Demo Khalid", phone: "971501110104", zone: "Dubai South", by: "Eva" },
+    { id: 1, kind: "carpet_trial", status: "confirmed", date: day(1), time: "17:00", duration: 60, blocks: true, name: "Demo Lina", phone: "971501110101", address: "Marina Gate 1", emirate: "Dubai", zone: "Dubai West", items: "2 wool rugs 200x300", by: "Carol" },
+    { id: 2, kind: "wrapping", status: "held", date: day(2), time: "14:00", duration: 120, blocks: true, name: "Demo Khalid", phone: "971501110104", zone: "Dubai South", by: "Carol" },
     { id: 3, kind: "call", status: "confirmed", date: day(0), time: "12:00", duration: 30, blocks: false, title: "Call the supplier", by: "Demo" },
     { id: 4, kind: "carpet_trial", status: "to_schedule", duration: 60, blocks: true, name: "Demo Mona", phone: "971501110103", items: "Runner" },
   ];
@@ -693,7 +693,7 @@ function demoApi() {
     async plan() {
       const R = (chat_id, name, scenario, why, next_action, held_by) => ({ chat_id, name, scenario, why, next_action, held_by: held_by || null });
       return [R("971501110010@s.whatsapp.net", "Demo Natalia", "team_has_chat", "your team has this chat", "Nothing automatic until the chat is handed back"),
-        R("971501110011@s.whatsapp.net", "Demo Marwa", "customer_wrote", "the customer is waiting for a reply", "Eva replies"),
+        R("971501110011@s.whatsapp.net", "Demo Marwa", "customer_wrote", "the customer is waiting for a reply", "Carol replies"),
         R("971501110012@s.whatsapp.net", "Demo Olya", "delivered", "delivered, review request not sent yet", "One review request"),
         R("971501110013@s.whatsapp.net", "Demo Dina", "outreach", "outreach greeting due tomorrow", "Outreach greeting, then the second message", "wait:outside sending hours"),
         R("971501110014@s.whatsapp.net", "Demo Sam", "outreach", "outreach greeting due today", "Outreach greeting, then the second message"),

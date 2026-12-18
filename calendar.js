@@ -1,4 +1,4 @@
-// The calendar of everything that is scheduled: visits Eva books, activities added here, courier deliveries and
+// The calendar of everything that is scheduled: visits Carol books, activities added here, courier deliveries and
 // follow-ups. Data: fn_crm_calendar. Changes: fn_crm_activity. Dates and times are Dubai time, kept as text.
 
 const KINDS = { carpet_trial: "Carpet home trial", curtains: "Curtain measurement", wrapping: "Wrapping visit", mattress: "Mattress visit",
@@ -50,14 +50,14 @@ export function createCalendar({ api, esc, errMsg, toast, root, openChat }) {
         <label class="wide">Take or measure <textarea name="items" rows="2" maxlength="1000"></textarea></label>
         <label class="wide">Note <textarea name="note" rows="2" maxlength="1000"></textarea></label>
       </div>
-      <label class="check"><input type="checkbox" name="blocks"> Keeps the team busy (Eva will not book over it)</label>
+      <label class="check"><input type="checkbox" name="blocks"> Keeps the team busy (Carol will not book over it)</label>
       <label class="check"><input type="checkbox" name="tell"> Tell the customer on WhatsApp</label>
       <p class="muted small" data-by></p>
       <div class="row wrap"><button class="btn primary" value="save">Save</button><button class="btn" value="">Close</button>
         <button class="btn" value="chat">Open chat</button><button class="btn danger" value="drop">Cancel this activity</button></div>
     </form></dialog>
     <dialog class="rulesDlg"><form method="dialog">
-      <h3>Booking rules for Eva</h3>
+      <h3>Booking rules for Carol</h3>
       <div class="grid2"><label>First slot starts <select name="h1">${Array.from({ length: 16 }, (_, i) => `<option value="${i + 7}">${clock(`${i + 7}:00`)}</option>`).join("")}</select></label>
         <label>Last visit ends <select name="h2">${Array.from({ length: 16 }, (_, i) => `<option value="${i + 8}">${clock(`${i + 8}:00`)}</option>`).join("")}</select></label></div>
       <p class="small">Days to group visits on when the week is quiet</p>
